@@ -48,7 +48,7 @@ Update every Dockerfile that names the same image (`scripts/deps check` lists th
 
 **Ghidra and its JDK** (`tools/mtport/ghidra_setup.py`): URL, SHA-256 and size of each archive, then `scripts/re-analyze` against your IPA and a check that `tools/ghidra/` still names the same functions ([ADR 0007](../../adr/0007-re-tooling-ghidra.md)).
 
-**A Python package** comes from Dependabot. By hand: change the `==` pin in `pyproject.toml`, then `uv lock` and commit both.
+**A Python package** comes from Dependabot, which moves `pyproject.toml` and `uv.lock` but not THIRD_PARTY.md: before merging its pull request, push a commit to its branch that moves the package's row (version, tag commit and date, PyPI link) and the version in `docs/ARCHITECTURE.md`, or `tests/test_dependencies.py` fails. By hand: change the `==` pin in `pyproject.toml`, then `uv lock`, update the same rows and commit them together.
 
 ## 3. What to run
 
